@@ -98,9 +98,9 @@ This is the spine of the lecture. Each example shows a different kind of ambigui
 - A headline that is not a typo. A Times of India headline rendered as Donald Trump's death reads as an error until you notice trump is being used as a verb meaning to surpass or beat. Case and part of speech carry the meaning.
 - Literal against intended meaning. Virat Kohli was on fire last night. He totally destroyed the other team. Nobody was on fire. Resolving it needs world knowledge and pragmatics, not syntax.
 - Ambiguity is not only linguistic. The duck/rabbit figure. His point: ambiguity is present in every dimension, so it is a poor excuse to treat it as a quirk of English.
-- [[Attachment ambiguity|Attachment ambiguity]], where syntax alone cannot decide. I saw a girl with a telescope. Who has the telescope? Same words, two parse trees. Control examples: I saw a girl with a bicycle (the girl has it) and I saw a bus with a telescope (I have it). Syntax is identical in all three; only semantics and plausibility break the tie.
-- [[Lexical ambiguity|Lexical ambiguity]]. Mary had a little lamb. Mary carried a lamb to a farm or home, or Mary ate lamb. One verb, two senses.
-- [[Pragmatic ambiguity|Pragmatic ambiguity]] across languages. The Hindi sentence Mujhe aapko mithai khilani padegi can mean I have to feed you sweets, or you have to feed me sweets. Tone, gesture and situation decide, not the words.
+- Attachment ambiguity, where syntax alone cannot decide. I saw a girl with a telescope. Who has the telescope? Same words, two parse trees. Control examples: I saw a girl with a bicycle (the girl has it) and I saw a bus with a telescope (I have it). Syntax is identical in all three; only semantics and plausibility break the tie.
+- Lexical ambiguity. Mary had a little lamb. Mary carried a lamb to a farm or home, or Mary ate lamb. One verb, two senses.
+- Pragmatic ambiguity across languages. The Hindi sentence Mujhe aapko mithai khilani padegi can mean I have to feed you sweets, or you have to feed me sweets. Tone, gesture and situation decide, not the words.
 - Same surface structure, different roles. I ate rice with spoon (spoon is the instrument), I ate rice with curd (curd is the accompaniment), I ate rice with Rahul (Rahul is the co-agent). Three readings, identical syntax.
 - Punctuation. Let's eat Grandma against Let's eat, Grandma. And A woman without her man is nothing against A woman: without her, man is nothing. One comma, opposite meanings.
 - The buffalo sentence. Eight repetitions of buffalo form a valid English sentence. Three senses: the animal (plural also buffalo), Buffalo the place, and to buffalo meaning to bully. Read as: buffalo from Buffalo, whom other buffalo from Buffalo bully, themselves bully buffalo from Buffalo. The slide calls Buffalo an American state; it is a city in New York, which does not change how the sentence works.
@@ -113,7 +113,7 @@ flowchart TB
     A --> P["Pragmatic<br/>Mujhe aapko mithai khilani padegi<br/>who feeds whom"]
 ```
 
-Takeaway to hold: ambiguity is not one problem. [[Lexical ambiguity|Lexical]], [[Syntactic ambiguity|syntactic]], [[Semantic ambiguity|semantic]] and [[Pragmatic ambiguity|pragmatic]] ambiguity are different failures with different fixes, and a system that resolves one does not automatically resolve the others.
+Takeaway to hold: ambiguity is not one problem. Lexical, syntactic, semantic and pragmatic ambiguity are different failures with different fixes, and a system that resolves one does not automatically resolve the others.
 
 ### 5. Six other reasons natural language understanding is hard
 
@@ -159,7 +159,9 @@ flowchart BT
 | Pragmatics | Context and speaker intention | Speech acts, implicature |
 | Discourse | Sequences of sentences, multi-party discussion | Reference across sentences, coherence |
 
-> [!key] Surface form against world knowledge
+> [!IMPORTANT]
+> **Surface form against world knowledge**
+>
 > Morphology and syntax operate on surface form; semantics and pragmatics are the glue that connects language to the real world.
 
 ### 8. The NLP Trinity
@@ -191,7 +193,8 @@ Worked example worth reproducing: independently decomposes as independent + ly, 
 
 How it is done: finite-state automata with a set of rules that split a surface word into morphemes.
 
-> [!exam] [[Stemming|Stemming]] against [[Lemmatisation|lemmatisation]] (examinable; he poses it as a question and answers it).
+> [!IMPORTANT]
+> **Stemming against lemmatisation** *(examinable; he poses it as a question and answers it)*
 
 | Method | What it gives you, and what it costs |
 | --- | --- |
@@ -226,18 +229,18 @@ Three approaches. Know all three and what each costs.
 
 (a) Decompositional. What the components of meaning inside a word are. His example uses three features, human, female, adult, over four entities: boy is +human, -female, -adult; girl is +human, +female, -adult; man is +human, -female, +adult; woman is +human, +female, +adult. Meaning is a feature vector.
 
-(b) Ontological. The meaning of a word is its relationship to other words. The example is [[WordNet]]: tokens connected by relations, in the shape of an entity-relationship diagram. Relations include is-a, has-part, same-as and opposite-to; the relation types are synonym, antonym, hypernym and hyponym, meronym and holonym. Chain: self-propelled vehicle is-a wheeled vehicle, motor vehicle is-a self-propelled vehicle, tractor is-a self-propelled vehicle, and car has-part car window. Mechanically you look the token up, take its neighbours, and compare two tokens by how much their neighbour sets overlap.
+(b) Ontological. The meaning of a word is its relationship to other words. The example is WordNet: tokens connected by relations, in the shape of an entity-relationship diagram. Relations include is-a, has-part, same-as and opposite-to; the relation types are synonym, antonym, hypernym and hyponym, meronym and holonym. Chain: self-propelled vehicle is-a wheeled vehicle, motor vehicle is-a self-propelled vehicle, tractor is-a self-propelled vehicle, and car has-part car window. Mechanically you look the token up, take its neighbours, and compare two tokens by how much their neighbour sets overlap.
 
 The cost, and why the third approach exists: building an ontology is heavy manual labour, and new words arrive faster than any ontology can be extended, so a complete ontology is not achievable.
 
-(c) [[Distributional semantics|Distributional]]. The meaning of a word comes from the contexts it appears in; meanings can be derived from distributional properties across large corpora. This is the premise behind word2vec, GloVe and every modern embedding, and he says next week's lecture takes it up.
+(c) Distributional. The meaning of a word comes from the contexts it appears in; meanings can be derived from distributional properties across large corpora. This is the premise behind word2vec, GloVe and every modern embedding, and he says next week's lecture takes it up.
 
 Mechanism, in the order he builds it:
 
 - Build a co-occurrence matrix. Rows are unique tokens, columns are unique tokens (ideally square), and a cell holds the number of times the two words co-occur.
 - Co-occurrence is counted with a sliding window over the corpus. His example window is 10 words, moved one word at a time.
 - Read the matrix: dog and cat co-occur with pet, owner and run, and not with bark, yet they are still similar because they share most of their contexts. Dog and car rarely co-occur outside owner.
-- Each row is the vector for that token. Similarity between two tokens is the similarity between their row vectors, by [[Cosine similarity|cosine similarity]] or dot product.
+- Each row is the vector for that token. Similarity between two tokens is the similarity between their row vectors, by cosine similarity or dot product.
 
 ```mermaid
 flowchart LR
@@ -251,7 +254,9 @@ He is explicit that this simple version has problems, deferred to the word embed
 
 ### 13. Pragmatics
 
-> [!definition] Pragmatics (he quotes Thomas, 1995)
+> [!NOTE]
+> **Definition — Pragmatics** *(he quotes Thomas, 1995)*
+>
 > The negotiation of meaning between speaker and listener; it considers the context of the utterance and the intention of the user. He says he likes the phrase and uses it twice.
 - Context example. An employee arrives late. The utterance is Do you know what time it is? Literal meaning: are you aware of the current time, answered with the time. Pragmatic meaning: why are you late, answered with the reason.
 - Intention example. Can you pass the water bottle? Literal: are you able to, answered yes I can, which is the wrong answer. Pragmatic: pass it, answered by passing it.
@@ -266,7 +271,7 @@ He is explicit that this simple version has problems, deferred to the word embed
 
 ### 15. The task zoo
 
-These are the [[NLP task zoo|tasks in the NLP task zoo]] the rest of the course uses to evaluate models. For each, know the input, the output and one example; that is what makes a benchmark question answerable.
+These are the tasks in the NLP task zoo the rest of the course uses to evaluate models. For each, know the input, the output and one example; that is what makes a benchmark question answerable.
 
 Semantic Role Labelling (SRL). In: a sentence plus a set of roles. Out: the role of each argument with respect to the predicate. Example: John drove Mary from Delhi to Pune in his car gives Agent John, Patient Mary, Source Delhi, Destination Pune, Instrument car. Ram hit Shyam with a hockey stick yesterday gives Agent, Patient, Instrument, Time.
 
@@ -328,7 +333,8 @@ Written by me from the lecture, not by him. If you can do these, the lecture has
 
 ### 18. Points to verify before citing them
 
-> [!warning] Four flagged errors and uncertainties
+> [!WARNING]
+> **Four flagged errors and uncertainties**
 >
 > - The India language count. He says about 19,000 languages and dialects in India, from an official report. The figure that circulates officially is 19,569 mother tongues in the 2011 Census, and the People's Linguistic Survey of India counted 780 languages. Both numbers are defensible; they count different things. Cite the census figure for mother tongues and say which one you mean.
 > - WordNet's origin. He describes it as a consortium project started around 1995-96. WordNet was built at Princeton from 1985 under George Miller, and later versions came out through the 1990s. Worth knowing, because it is the standard citation.

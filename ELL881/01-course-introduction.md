@@ -22,7 +22,9 @@ tags:
 
 # Lecture 01: Course Introduction
 
-> [!abstract] In one paragraph
+> [!NOTE]
+> **In one paragraph**
+>
 > The first lecture does two jobs. It sets up the course: who teaches it, when it meets, how the marks are split, what the project is, what counts as cheating, and which five modules the semester runs through. Then it gives the vocabulary the rest of the course assumes: what a language model is, what "large" adds to that, where the idea came from, and why a separate course on it exists at all. Nothing here is proved. It is the map, and the arguments come later.
 
 ## How these notes were made
@@ -90,7 +92,9 @@ Tanmoy Chakraborty leads it. He is an associate professor in the Electrical Engi
 | Sourish Dasgupta | DA-IICT | Co-instructor |
 | Anwoy Chatterjee | IIT Delhi | Teaching assistant, Tanmoy's PhD student |
 
-> [!note] Added context
+> [!NOTE]
+> **Added context**
+>
 > The lecture does not say why six instructors teach one course. What the deck does show is where the material comes from: the acknowledgements page credits graduate courses at CMU, Stanford, UMBC, Michigan and elsewhere. Treat those attributions as a reading list as much as a credit.
 
 ## 3. Logistics and assessment
@@ -130,7 +134,9 @@ pie showData
 
 Two things are worth noticing in that table. The exams plus quizzes come to half the grade, and the project alone is worth more than the major exam. Treat the numbers as the plan at the start of the semester rather than a contract.
 
-> [!exam] Read the quiz line carefully
+> [!IMPORTANT]
+> **Read the quiz line carefully**
+>
 > Two quizzes, 10% together. The audio sounds like 10 each, which would take the total past 100. The slide's arithmetic is the reliable reading, and section 17 lists the ambiguity.
 
 ## 4. The course project
@@ -149,7 +155,9 @@ The project is the centre of the course in his telling, and he spends more time 
 - The expectation is a new model, evaluated and benchmarked against baselines, with a presentation and a written report.
 - There is a Best Project Award, and groups are encouraged to aim the work at a conference or journal.
 
-> [!note] Added context
+> [!NOTE]
+> **Added context**
+>
 > ACL format is the two-column template used by the Association for Computational Linguistics conferences, with a fixed page budget for the body and separate allowances for references and appendices. The lecture gives the page count as 8 and does not discuss the allowance, so check the current template's rules before trimming a report to fit.
 
 ## 5. Academic integrity and the GenAI policy
@@ -163,7 +171,9 @@ This part is short, specific, and stricter than the rest of the lecture.
 - Enforcement is automated where it can be: pairwise plagiarism checks on submitted code, a check on the probability that submitted text was machine generated, and plagiarism checks on project reports against web sources.
 - The penalty is described as negative, with the possibility of an F grade or a referral to the institute's disciplinary committee.
 
-> [!warning] This is a policy, not a fact about the world
+> [!WARNING]
+> **This is a policy, not a fact about the world**
+>
 > Course policies change between offerings, and this one is stated for Semester I 2024-25. If you are citing what the course allows, cite the current course page or the instructor, not these notes.
 
 ## 6. What the course covers: the five modules
@@ -196,12 +206,14 @@ flowchart TB
 What each module is for, in the order he presents them:
 
 - **Basics.** It exists because everything after it assumes the pre-LLM vocabulary. He gives it a couple of weeks at most, so the time goes on the transition into neural NLP rather than on classical NLP in detail.
-- **Architecture.** The module about the machine: one architecture, three training shapes, and the attention variants that separate a vanilla Transformer from a modern open model. [[Mixture of experts]] arrives here as the newest architectural choice, with modules of different expertise wired together by a gate.
-- **Learnability.** The module about how capability is bought, and then made cheap. Scaling first, then what is added on top of a pretrained model ([[Instruction tuning|instruction tuning]], [[Alignment|alignment]]), then the ways of moving that capability into something smaller and faster. Inference cost counts as a topic in its own right, because a model too slow to serve is not usable.
-- **User Acceptability.** The module about the gap between a model that scores well and a model people can use: grounding it in retrieved facts ([[RAG]]), running it in many languages, giving it tools, making it reason, letting it see images, letting it take long inputs. Code is singled out for long context, because code carries long-range dependencies that most models handle badly.
-- **Ethics and Miscellaneous.** Two concerns that turn out to be one, what goes wrong and how to see why: bias, toxicity and hallucination on one side, interpretability on the other. [[State space models]] close the semester as the candidate architecture after the Transformer.
+- **Architecture.** The module about the machine: one architecture, three training shapes, and the attention variants that separate a vanilla Transformer from a modern open model. Mixture of experts arrives here as the newest architectural choice, with modules of different expertise wired together by a gate.
+- **Learnability.** The module about how capability is bought, and then made cheap. Scaling first, then what is added on top of a pretrained model (instruction tuning, alignment), then the ways of moving that capability into something smaller and faster. Inference cost counts as a topic in its own right, because a model too slow to serve is not usable.
+- **User Acceptability.** The module about the gap between a model that scores well and a model people can use: grounding it in retrieved facts (RAG), running it in many languages, giving it tools, making it reason, letting it see images, letting it take long inputs. Code is singled out for long context, because code carries long-range dependencies that most models handle badly.
+- **Ethics and Miscellaneous.** Two concerns that turn out to be one, what goes wrong and how to see why: bias, toxicity and hallucination on one side, interpretability on the other. State space models close the semester as the candidate architecture after the Transformer.
 
-> [!exam] The five modules, as a question
+> [!IMPORTANT]
+> **The five modules, as a question**
+>
 > Be able to name each module, the question it answers, and one topic inside it. The table above is the whole answer, and later lectures assume you know which module you are in.
 
 ## 7. What the course assumes, and what it does not cover
@@ -218,7 +230,9 @@ What the course will not do:
 - Teach coding. Python, Hugging Face and Colab or Kaggle fluency are assumed, not taught.
 - Cover generative models for anything other than text. No Stable Diffusion, no Midjourney. Large multimodal models exist and are mentioned, but are not the subject.
 
-> [!warning] The precursor course's code does not line up
+> [!WARNING]
+> **The precursor course's code does not line up**
+>
 > The slide says the NLP details are covered in ELL884 and then links a site whose address is `sites.google.com/view/ell881`, which is also this course's number. The course site lists the precursor as "the basic NLP course" without a code. Section 17 keeps this open rather than picking one.
 
 ## 8. Resources and where to read
@@ -236,7 +250,9 @@ There is no textbook for the course itself. He says he hopes there will be one b
 
 ## 9. What a language model is
 
-> [!definition] Language model
+> [!NOTE]
+> **Definition — Language model**
+>
 > A language model gives a probability distribution over a sequence of tokens. Given a sequence, it returns a number between 0 and 1 that says how likely that sequence is.
 
 Three choices hide inside that definition, and the lecture touches all three. What counts as a token: a character, a word, a subword, a number. What counts as a sequence: any finite string over the vocabulary, grammatical or not, which is why the lecture uses "sentence" loosely and says so. And where the probabilities come from: a corpus, either counted directly or learned by a network.
@@ -268,7 +284,9 @@ P(x1, x2, ..., xL) = P(x1) · P(x2 | x1) · P(x3 | x1, x2) · ... · P(xL | x1, 
 
 The lecture reads one term aloud: given "the monsoon rains have", what is the probability that the next token is "arrived"? The condition on the left of the bar is the context; the token on the right is the prediction.
 
-> [!note] Added context
+> [!NOTE]
+> **Added context**
+>
 > The reason this factorisation matters is a counting argument the lecture does not spell out. A distribution over sequences of length 20 from a vocabulary of 50,000 needs 50,000^20 numbers, which cannot be stored. The chain rule turns that one impossible table into 20 ordinary next-token distributions, each with 50,000 entries. Every language model in the course, statistical or neural, is a way of estimating that one small conditional.
 
 Generation then follows mechanically: compute the distribution for the next token, sample one token from it, append it to the context, and repeat. This is what makes the model autoregressive, and it is why the same prompt can produce different text on different runs, since sampling is random.
@@ -288,8 +306,10 @@ The slides draw the same thing as a black box: context in, a distribution over V
 
 A vocabulary is built by walking a document and collecting the unique tokens. A dictionary is the ideal complete list of words in a language. The vocabulary is a sample, so it will be missing words that the document never used, and the model has no probability to give them.
 
-> [!note] Added context
-> That gap is why tokenisation becomes a topic in its own right. If the vocabulary is a closed list built from a corpus, every unseen word is a problem; splitting words into subword units shrinks the problem to unseen combinations rather than unseen words. [[Tokenization]] is where the course picks this up.
+> [!NOTE]
+> **Added context**
+>
+> That gap is why tokenisation becomes a topic in its own right. If the vocabulary is a closed list built from a corpus, every unseen word is a problem; splitting words into subword units shrinks the problem to unseen combinations rather than unseen words. Tokenization is where the course picks this up.
 
 | Term | Meaning as used here |
 | --- | --- |
@@ -308,11 +328,15 @@ A vocabulary is built by walking a document and collecting the unique tokens. A 
 | Working threshold between small and large | About 7B parameters |
 | Models named as large on the slide | PaLM 540B, OPT 175B, BLOOM 176B, Gemini-Ultra 1.56T, GPT-4 1.76T |
 
-> [!warning] Two of those numbers are rumours
+> [!WARNING]
+> **Two of those numbers are rumours**
+>
 > The slide itself disclaims them: parameter counts for API-only models such as GPT-4 and Gemini-Ultra are not published, and the figures are what circulated on the web. The lecture says the same thing in speech, tracing 1.76T to "the Twitter universe". Do not cite them as specifications.
 
-> [!note] Added context
-> Parameter count is a rough proxy, and the course itself shows why. Mixture of experts activates a fraction of its parameters per token, quantisation changes how much memory a model needs without changing its parameter count, and distillation moves capability into fewer parameters. So "large" tracks a moment in hardware and training budgets more than a property of the model. The 7B line is a convention, not a definition; [[Scaling laws]] are what relate size to capability.
+> [!NOTE]
+> **Added context**
+>
+> Parameter count is a rough proxy, and the course itself shows why. Mixture of experts activates a fraction of its parameters per token, quantisation changes how much memory a model needs without changing its parameter count, and distillation moves capability into fewer parameters. So "large" tracks a moment in hardware and training budgets more than a property of the model. The 7B line is a convention, not a definition; Scaling laws are what relate size to capability.
 
 ## 11. Where LLMs sit in AI
 
@@ -343,9 +367,11 @@ He tells the history in two passes, and the first pass is the older one, from ch
 | Facebook AI Research, Google Brain | Late 2000s to mid 2010s in his telling | Industry labs take over the research |
 | TPUs | Mid 2010s in his telling | Google builds its own accelerator |
 | SQuAD | 2016 to 2017 | A benchmark that made reading comprehension measurable |
-| [[Transformer]] | 2017 | "Attention is all you need", the architecture everything after builds on |
+| Transformer | 2017 | "Attention is all you need", the architecture everything after builds on |
 
-> [!warning] Several of those dates are off
+> [!WARNING]
+> **Several of those dates are off**
+>
 > The perceptron is 1958 and the XOR critique is the 1969 book Perceptrons. The LSTM paper is 1997. Watson's Jeopardy matches aired in February 2011. FAIR was founded in 2013. Google Brain dates from 2011. The TPU was announced in May 2016. Section 17 has the sources and the corrected values. The sequence he is teaching, from rules to learning to scale, survives the corrections; the years do not.
 
 The second pass is the model race, and it is easier to keep straight as a table than as a story.
@@ -380,23 +406,29 @@ flowchart TB
 
 | Family | Examples from the lecture | How it is trained | What it is for |
 | --- | --- | --- | --- |
-| [[Encoder-only model]] | BERT and its small variants, RoBERTa, XLM | Masked language modelling: hide tokens and predict them from both sides | Representations for understanding tasks, classification, cross-lingual transfer |
-| [[Decoder-only model]] | GPT-1 to GPT-3, OPT, LLaMA, Mistral | Next-token prediction on a large corpus | Generation, and, unexpectedly, everything else through prompting |
-| [[Encoder-decoder model]] | T5 | Text in, text out, with the input encoded and the output decoded | Any task rewritten as text to text |
+| Encoder-only model | BERT and its small variants, RoBERTa, XLM | Masked language modelling: hide tokens and predict them from both sides | Representations for understanding tasks, classification, cross-lingual transfer |
+| Decoder-only model | GPT-1 to GPT-3, OPT, LLaMA, Mistral | Next-token prediction on a large corpus | Generation, and, unexpectedly, everything else through prompting |
+| Encoder-decoder model | T5 | Text in, text out, with the input encoded and the output decoded | Any task rewritten as text to text |
 
 The lecture's account of the race is a story about which half each lab bet on. Google built the Transformer for translation and then used the encoder half, which produced BERT and its smaller descendants. OpenAI worked only on the decoder half, which produced the GPT line. Google answered with T5 and the text-to-text framing. Meta, having watched OpenAI pull ahead, went the other way on openness: OPT was released at every size from 125M to 175B, on the theory that open models would let smaller companies adopt and extend them.
 
-> [!note] Added context
+> [!NOTE]
+> **Added context**
+>
 > The lecture does not say why the decoder-only bet won, and it is the question the rest of the course answers. The short version, which the later modules build out: a decoder trained to predict the next token can be prompted rather than retrained, so one model covers many tasks, and it is the shape that scales most simply. Module 3 on learnability is where that argument is made properly.
 
 ## 14. Why this course exists
 
 His answer has two halves. The first is that scaling produces behaviour that smaller models do not show, so the scale change is a change in kind and needs its own treatment. The second is that these models are now deployed, which makes their failure modes everyone's problem.
 
-> [!definition] [[Emergence]]
-> Behaviour that appears when a model is scaled up and is not present at smaller sizes. The lecture's example is [[In-context learning]]: a pretrained model that can be steered to a new task by a prompt with a few examples, without any change to its weights.
+> [!NOTE]
+> **Definition — Emergence**
+>
+> Behaviour that appears when a model is scaled up and is not present at smaller sizes. The lecture's example is In-context learning: a pretrained model that can be steered to a new task by a prompt with a few examples, without any change to its weights.
 
-> [!note] Added context
+> [!NOTE]
+> **Added context**
+>
 > In-context learning is surprising because nothing in the training objective asks for it. The model is trained only to predict the next token; that it can also read examples inside its context and continue the pattern is a side effect of scale, which is why he calls it emergent. The lecture is careful to say nobody has a clean explanation of how it works, especially for chain-of-thought and tree-of-thought prompting.
 
 Where the models are already used, from the slide:
@@ -412,7 +444,7 @@ The risks, which become Module 5:
 
 | Risk | What it looks like |
 | --- | --- |
-| Reliability and disinformation | [[Hallucination]]: fluent output that is not true. He calls it a serious problem for high-stakes use such as healthcare |
+| Reliability and disinformation | Hallucination: fluent output that is not true. He calls it a serious problem for high-stakes use such as healthcare |
 | Social bias | Performance gaps across demographic groups, and predictions that reinforce stereotypes; the slide's example is P(He is a doctor) greater than P(She is a doctor) |
 | Toxicity | Hateful or offensive output, traced to unfiltered training data from the open web |
 | Security | Anyone can publish text that enters a training corpus, which makes data poisoning possible |
@@ -446,7 +478,8 @@ Written from the lecture, not by him. If you can do these, the lecture has lande
 
 ## 17. Points to verify before citing them
 
-> [!warning] Dates, rumours and internal conflicts
+> [!WARNING]
+> **Dates, rumours and internal conflicts**
 >
 > - The pre-Transformer timeline in section 12 is wrong in several places: LSTM (1997, not 1995-96), Watson's Jeopardy win (February 2011, not the mid 2000s), FAIR (2013, not 2007), Google Brain (2011), TPU (announced May 2016). The lecture is telling a story, not dating artefacts.
 > - The rumoured parameter counts for GPT-4 (1.76T) and Gemini-Ultra (1.56T) are disclaimed on the slide itself. Do not cite them.

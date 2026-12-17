@@ -1,7 +1,5 @@
 # Lecture Notes
 
-## Lectures
-
 <!-- LECTURES:START -->
 | # | Lecture | Date | Notes |
 | --- | --- | --- | --- |
